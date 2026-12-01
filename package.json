@@ -1,0 +1,11 @@
+{
+  "name": "plainblock",
+  "private": true,
+  "scripts": {
+    "build": "node build/convert.mjs && node build/prune-regex.mjs",
+    "update-lists": "bash build/update-lists.sh"
+  },
+  "devDependencies": {
+    "puppeteer-core": "^24.0.0"
+  }
+}

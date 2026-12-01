@@ -1,0 +1,40 @@
+{
+  "manifest_version": 3,
+  "name": "Plainblock",
+  "version": "0.2.0",
+  "description": "Ad and tracker blocker with site-specific rules, scriptlets, popup blocking and an Analyze mode.",
+  "permissions": ["declarativeNetRequest", "storage", "activeTab", "scripting", "webNavigation", "webRequest"],
+  "host_permissions": ["<all_urls>"],
+  "background": {
+    "service_worker": "background.js",
+    "scripts": ["lib/filters.js", "background.js"]
+  },
+  "declarative_net_request": {
+    "rule_resources": [
+      { "id": "easylist", "enabled": true, "path": "rules/easylist.json" },
+      { "id": "privacy", "enabled": true, "path": "rules/privacy.json" },
+      { "id": "ubo", "enabled": true, "path": "rules/ubo.json" }
+    ]
+  },
+  "content_scripts": [
+    {
+      "matches": ["http://*/*", "https://*/*"],
+      "js": ["lib/filters.js", "lib/analyze.js", "content.js"],
+      "run_at": "document_start",
+      "all_frames": true
+    }
+  ],
+  "web_accessible_resources": [
+    { "resources": ["resources/*"], "matches": ["<all_urls>"] }
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Plainblock"
+  },
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "plainblock@example.local",
+      "strict_min_version": "128.0"
+    }
+  }
+}

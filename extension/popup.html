@@ -1,0 +1,36 @@
+<!doctype html>
+<meta charset="utf-8">
+<link rel="stylesheet" href="popup.css">
+<header>
+  <div>
+    <div id="host" class="host"></div>
+    <div id="sub" class="muted"></div>
+  </div>
+  <label class="switch" title="Blocking on this site">
+    <input type="checkbox" id="on"><span></span>
+  </label>
+</header>
+
+<main id="main">
+  <button id="analyze" class="primary">Analyze this page</button>
+  <div id="status" class="muted"></div>
+  <div id="report" hidden></div>
+
+  <section>
+    <h2>Rules for this site</h2>
+    <ul id="rules" class="rules"></ul>
+    <div id="norules" class="muted">None yet. Run Analyze, or turn on auto-learn.</div>
+    <label class="row"><input type="checkbox" id="learn"> Auto-learn: hide high-confidence ad slots on this site</label>
+  </section>
+
+  <details>
+    <summary>Custom filters</summary>
+    <p class="muted">One per line. EasyList / uBlock syntax, for example <code>example.com##.promo</code> or <code>||ads.example.net^$third-party</code>.</p>
+    <textarea id="custom" rows="6" spellcheck="false"></textarea>
+    <div class="row"><button id="saveCustom">Save</button><span id="customMsg" class="muted"></span></div>
+  </details>
+</main>
+
+<script src="lib/filters.js"></script>
+<script src="lib/analyze.js"></script>
+<script src="popup.js"></script>
